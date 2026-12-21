@@ -1,0 +1,57 @@
+/* Reset & Core Layout */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  max-width: 100%;
+  overflow-x: clip;
+  min-height: 100vh;
+  position: relative;
+  background-color: var(--bg-dark, #faf9f5);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  overflow: visible;
+  overflow-x: clip;
+  font-family: var(--font-sans, "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif);
+  position: relative;
+  background-color: var(--bg-dark, #faf9f5);
+  color: var(--text-main, #1c1b18);
+}
+
+@media (max-width: 768px) {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    overscroll-behavior-y: none;
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+::selection {
+  background-color: var(--primary, #c25a3a);
+  color: #faf9f5;
+}

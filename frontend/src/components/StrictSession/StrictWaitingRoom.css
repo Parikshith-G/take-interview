@@ -1,0 +1,534 @@
+.strict-room-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background: radial-gradient(circle at 50% 20%, rgba(0, 150, 136, 0.1), transparent 70%),
+    #0a0a0a;
+  color: var(--text-main, #f4f4f5);
+  font-family: inherit;
+}
+
+[data-theme="light"] .strict-room-container {
+  background: var(--bg-dark);
+  color: #09090b;
+}
+
+.strict-room-card {
+  width: 100%;
+  max-width: 580px;
+  background: var(--bg-card, #141414);
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.12));
+  border-radius: 20px;
+  padding: 32px 28px;
+box-shadow: var(--shadow-pop);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  text-align: center;
+}
+
+.proctor-badge-top {
+  align-self: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--status-danger);
+  background: var(--status-danger-bg);
+  border: 1px solid var(--status-danger-border);
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.strict-room-card h2 {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.session-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin: -8px 0 8px 0;
+}
+
+.candidate-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: left;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.form-group label .req {
+  color: var(--status-danger);
+}
+
+.form-group label .opt {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.form-group input {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 11px 14px;
+  color: var(--text-main);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+  border-color: var(--primary);
+}
+
+.proctor-rules-box {
+  background: var(--status-danger-bg);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.proctor-rules-box h4 {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--status-danger);
+  margin: 0 0 8px 0;
+}
+
+.proctor-rules-box ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.agreement-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 0.84rem;
+  color: var(--text-main);
+}
+
+.agreement-checkbox input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: var(--primary);
+}
+
+.btn-proceed {
+  background: var(--primary);
+  color: white;
+  font-size: 0.98rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 18px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-proceed:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-proceed:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.4);
+}
+
+.candidate-identified-pill {
+  align-self: center;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.candidate-identified-pill .cand-email {
+  color: var(--text-muted);
+  margin-left: 4px;
+}
+
+.waiting-status-box {
+  border-radius: 16px;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.waiting-status-box.locked {
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.waiting-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.countdown-display {
+  font-size: 2.8rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #60a5fa;
+  font-family: monospace;
+  text-shadow: 0 0 20px rgba(96, 165, 250, 0.4);
+}
+
+.scheduled-info {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.waiting-instruction {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin: 4px 0 0 0;
+  line-height: 1.4;
+}
+
+.waiting-status-box.unlocked {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid var(--status-ok-border);
+  animation: pulseGreen 2s infinite;
+}
+
+@keyframes pulseGreen {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.2); }
+  70% { box-shadow: 0 0 0 12px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+.unlocked-badge {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--status-ok);
+  letter-spacing: 1px;
+}
+
+.unlocked-text {
+  font-size: 0.88rem;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.btn-start-proctored {
+  background: linear-gradient(135deg, var(--status-ok), #059669);
+  color: white;
+  font-size: 1.05rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 24px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 8px 24px var(--status-ok-border);
+  margin-top: 6px;
+}
+
+.btn-start-proctored:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(16, 185, 129, 0.5);
+}
+
+.strict-rules-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 16px;
+}
+
+.rule-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.rule-icon {
+  font-size: 1.25rem;
+}
+
+.rule-item strong {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-main);
+}
+
+.rule-item small {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.loading-card, .error-card {
+  align-items: center;
+  justify-content: center;
+  padding: 50px 24px;
+}
+
+.spinner {
+  width: 44px;
+  height: 44px;
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 12px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.error-icon {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+.btn-return {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 0.86rem;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+/* Email OTP & Verification Enhancements */
+.email-input-wrapper {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.email-input-wrapper input {
+  flex: 1;
+}
+
+.btn-send-otp {
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  color: var(--primary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 0 16px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.btn-send-otp:hover:not(:disabled) {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+  box-shadow: 0 4px 12px var(--primary-border);
+}
+
+.btn-send-otp:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.email-verified-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(34, 197, 94, 0.15);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  color: #4ade80;
+  border-radius: 10px;
+  padding: 0 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.btn-change-email {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+}
+
+.btn-change-email:hover {
+  color: var(--text-main);
+}
+
+.otp-verification-box {
+  background: var(--bg-card);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: fadeIn 0.3s ease;
+}
+
+.otp-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.otp-actions-row {
+  display: flex;
+  gap: 10px;
+}
+
+.otp-input-field {
+  flex: 1;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 1.3rem !important;
+  font-weight: 800;
+  letter-spacing: 6px;
+  text-align: center;
+  background: #030712 !important;
+  border: 1px solid var(--primary-hover) !important;
+  border-radius: 8px !important;
+  padding: 8px 12px !important;
+  color: var(--primary) !important;
+}
+
+.btn-verify-otp {
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0 20px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-verify-otp:hover:not(:disabled) {
+  background: var(--primary-hover);
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.4);
+}
+
+.btn-verify-otp:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.otp-success-msg {
+  font-size: 0.8rem;
+  color: #4ade80;
+  font-weight: 500;
+}
+
+.otp-error-msg {
+  font-size: 0.8rem;
+  color: var(--status-danger);
+  font-weight: 500;
+}
+
+/* 1 Attempt Blocked Card */
+.attempt-blocked-box {
+  background: rgba(239, 68, 68, 0.1);
+  border: 2px solid var(--status-danger);
+  border-radius: 14px;
+  padding: 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0;
+}
+
+.blocked-icon {
+  font-size: 2.6rem;
+}
+
+.attempt-blocked-box h3 {
+  font-size: 1.15rem;
+  color: var(--status-danger);
+  margin: 0;
+  font-weight: 700;
+}
+
+.attempt-blocked-box p {
+  font-size: 0.88rem;
+  color: #fecaca;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.attempt-blocked-box small {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.btn-retry-diff-email {
+  margin-top: 8px;
+  background: var(--bg-hover);
+  border: 1px solid var(--border-strong);
+  color: white;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-retry-diff-email:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.verified-tag {
+  background: rgba(34, 197, 94, 0.2);
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  color: #4ade80;
+  font-size: 0.72rem;
+  font-weight: 700;
+  border-radius: 12px;
+  padding: 2px 8px;
+  margin-left: 6px;
+}
+

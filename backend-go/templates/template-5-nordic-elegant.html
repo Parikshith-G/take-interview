@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Resume Template 5 - Nordic Slate</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 10mm 12mm;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", "Helvetica Neue", Arial, sans-serif;
+        font-size: 10.75px;
+        line-height: 1.36;
+        color: #1e293b;
+        background: #ffffff;
+        padding: 0;
+      }
+
+      /* HEADER */
+      .header {
+        border-bottom: 2px solid #0f172a;
+        padding-bottom: 8px;
+        margin-bottom: 9px;
+        text-align: center;
+      }
+      .header-main {
+        text-align: center;
+      }
+      .candidate-name {
+        font-size: 23px;
+        font-weight: 800;
+        color: #0f172a;
+        letter-spacing: -0.3px;
+        line-height: 1.1;
+        text-transform: uppercase;
+        margin-bottom: 4px;
+      }
+      .job-title-headline {
+        font-size: 12.5px;
+        font-weight: 700;
+        letter-spacing: 0.8px;
+        color: #1e3a8a;
+        margin-top: 1px;
+        margin-bottom: 4px;
+        text-transform: uppercase;
+      }
+      .contact-block {
+        font-size: 10.5px;
+        color: #475569;
+        text-align: center;
+        line-height: 1.35;
+      }
+      .contact-block span {
+        margin: 0 4px;
+      }
+
+      /* Profile Links Bar */
+      .profile-links-bar {
+        margin-top: 6px;
+        display: block;
+        text-align: center;
+        font-size: 10.5px;
+        padding-top: 5px;
+        border-top: 1px dashed #e2e8f0;
+      }
+      .profile-links-bar a {
+        margin: 0 4px;
+      }
+      .profile-links-bar a,
+      a.resume-link {
+        color: #0b57d0 !important;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .profile-links-bar a:hover,
+      a.resume-link:hover {
+        text-decoration: underline;
+        color: #084298 !important;
+      }
+      .sep {
+        color: #cbd5e1;
+        user-select: none;
+      }
+
+      /* SECTIONS */
+      .section {
+        margin-bottom: 9px;
+      }
+      .section-heading {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        color: #0f172a;
+        margin-bottom: 5px;
+        padding-bottom: 2px;
+        border-bottom: 1px solid #e2e8f0;
+      }
+      .section-heading-bar {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        background: #2563eb;
+        border-radius: 2px;
+      }
+
+      .summary-content {
+        color: #334155;
+        text-align: left;
+        line-height: 1.32;
+      }
+
+      /* Skills */
+      .skills-container {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+      .skill-row {
+        display: flex;
+        align-items: baseline;
+        gap: 6px;
+      }
+      .skill-category {
+        font-weight: 700;
+        color: #0f172a;
+        min-width: 194px;
+        max-width: 194px;
+        flex-shrink: 0;
+        font-size: 10.5px;
+      }
+      .skill-items {
+        color: #334155;
+        flex: 1;
+        font-size: 10.5px;
+      }
+
+      /* Experience */
+      .entry {
+        margin-bottom: 6px;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .entry-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+      }
+      .entry-role {
+        font-size: 11.5px;
+        font-weight: 700;
+        color: #0f172a;
+      }
+      .entry-company {
+        font-size: 11px;
+        font-weight: 600;
+        color: #2563eb;
+      }
+      .entry-date {
+        font-size: 10.5px;
+        font-weight: 600;
+        color: #475569;
+        white-space: nowrap;
+      }
+      .entry-location {
+        font-size: 10px;
+        color: #64748b;
+        font-weight: 500;
+      }
+
+      ul.bullet-list {
+        padding-left: 14px;
+        margin-top: 2px;
+      }
+      ul.bullet-list li {
+        margin-bottom: 1.5px;
+        color: #334155;
+        text-align: left;
+      }
+      ul.bullet-list li strong {
+        color: #0f172a;
+      }
+
+      /* PROJECTS */
+      .project-row-head {
+        display: table;
+        width: 100%;
+      }
+      .project-title-group {
+        display: table-cell;
+        vertical-align: baseline;
+        text-align: left;
+      }
+      .project-name {
+        font-size: 11px;
+        font-weight: 700;
+        color: #0f172a;
+      }
+      .project-tech-line {
+        margin-top: 1.5px;
+        margin-bottom: 1px;
+      }
+      .project-badge {
+        display: inline-block;
+        font-size: 9px;
+        padding: 1px 5px;
+        border-radius: 3px;
+        background: #f1f5f9;
+        border: 1px solid #e2e8f0;
+        color: #475569;
+        font-weight: 600;
+      }
+      .project-actions {
+        display: table-cell;
+        vertical-align: baseline;
+        text-align: right;
+        white-space: nowrap;
+        padding-left: 10px;
+      }
+      .project-action-link {
+        font-size: 10px;
+        color: #0b57d0 !important;
+        text-decoration: none;
+        font-weight: 600;
+        white-space: nowrap;
+        margin-left: 8px;
+      }
+      .project-action-link:hover {
+        text-decoration: underline;
+      }
+
+      /* Education */
+      .edu-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+      }
+      .edu-degree {
+        font-weight: 700;
+        color: #0f172a;
+      }
+      .edu-school {
+        color: #2563eb;
+        font-weight: 600;
+      }
+      .edu-date {
+        font-weight: 600;
+        color: #475569;
+      }
+      .edu-meta {
+        font-size: 10px;
+        color: #64748b;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 1. HEADER -->
+    <header class="header">
+      <div class="header-main">
+        {{if .FullName}}<h1 class="candidate-name">{{.FullName}}</h1>{{end}}
+        {{if .JobTitle}}<div class="job-title-headline">{{.JobTitle}}</div>{{end}}
+        <div class="contact-block">
+          {{if .Location}}<span>{{.Location}}</span>{{end}}
+          {{if .Phone}}<span>|</span><span>{{.Phone}}</span>{{end}}
+          {{if .Email}}<span>|</span><span><a class="resume-link" href="mailto:{{.Email}}">{{.Email}}</a></span>{{end}}
+        </div>
+      </div>
+
+      <!-- CANDIDATE PROFILE LINKS ONLY (LinkedIn, GitHub, Portfolio, Custom) -->
+      <div class="profile-links-bar">
+        {{if .LinkedIn}}<a href="{{.LinkedIn}}" target="_blank">LinkedIn</a>{{end}}
+
+        {{if .GitHub}}<span class="sep">•</span><a href="{{.GitHub}}" target="_blank">GitHub</a>{{end}}
+
+        {{if .Portfolio}}<span class="sep">•</span><a href="{{.Portfolio}}" target="_blank">Portfolio</a>{{end}}
+
+        {{range .CustomLinks}}<span class="sep">•</span><a href="{{.URL}}" target="_blank">{{.Title}}</a>{{end}}
+      </div>
+    </header>
+
+    <!-- 2. PROFESSIONAL SUMMARY -->
+    {{if .Summary}}
+    <section class="section">
+      <div class="section-heading">
+        <span class="section-heading-bar"></span>
+        <span>Professional Summary</span>
+      </div>
+      <p class="summary-content">{{.SummaryHTML}}</p>
+    </section>
+    {{end}}
+
+    <!-- 3. TECHNICAL EXPERTISE -->
+    {{if .Skills}}
+    <section class="section">
+      <div class="section-heading">
+        <span class="section-heading-bar"></span>
+        <span>Technical Expertise</span>
+      </div>
+      <div class="skills-container">
+        {{range .Skills}}
+        <div class="skill-row">
+          <div class="skill-category">{{.Category}}</div>
+          <div class="skill-items">{{.ItemsHTML}}</div>
+        </div>
+        {{end}}
+      </div>
+    </section>
+    {{end}}
+
+    <!-- 4. WORK EXPERIENCE -->
+    {{if .Experience}}
+    <section class="section">
+      <div class="section-heading">
+        <span class="section-heading-bar"></span>
+        <span>Professional Experience</span>
+      </div>
+      {{range .Experience}}
+      <article class="entry">
+        <div class="entry-head">
+          <div>
+            <span class="entry-role">{{.Role}}</span> • <span class="entry-company">{{.Company}}</span>
+          </div>
+          <div class="entry-date">{{.Dates}}</div>
+        </div>
+        {{if .Location}}<div class="entry-location">{{.Location}}</div>{{end}}
+        {{if .Bullets}}
+        <ul class="bullet-list">
+          {{range .Bullets}}
+          <li>{{.}}</li>
+          {{end}}
+        </ul>
+        {{end}}
+      </article>
+      {{end}}
+    </section>
+    {{end}}
+
+    <!-- 5. TECHNICAL PROJECTS (GitHub & Live Demo paired directly per project) -->
+    {{if .Projects}}
+    <section class="section">
+      <div class="section-heading">
+        <span class="section-heading-bar"></span>
+        <span>Key Technical Projects</span>
+      </div>
+      {{range .Projects}}
+      <article class="entry">
+        <div class="project-row-head">
+          <div class="project-title-group">
+            <span class="project-name">{{.Title}}</span>
+          </div>
+          <div class="project-actions">
+            {{if .GithubURL}}<a href="{{.GithubURL}}" target="_blank" class="project-action-link">GitHub ↗</a>{{end}}
+            {{if .LiveURL}}<a href="{{.LiveURL}}" target="_blank" class="project-action-link">Live Demo ↗</a>{{end}}
+          </div>
+        </div>
+        {{if .TechStack}}<div class="project-tech-line"><span class="project-badge">{{.TechStackHTML}}</span></div>{{end}}
+        {{if .Bullets}}
+        <ul class="bullet-list">
+          {{range .Bullets}}
+          <li>{{.}}</li>
+          {{end}}
+        </ul>
+        {{end}}
+      </article>
+      {{end}}
+    </section>
+    {{end}}
+
+    <!-- 6. EDUCATION -->
+    {{if .Education}}
+    <section class="section">
+      <div class="section-heading">
+        <span class="section-heading-bar"></span>
+        <span>Education &amp; Credentials</span>
+      </div>
+      {{range .Education}}
+      <div class="entry">
+        <div class="edu-row">
+          <div>
+            <span class="edu-degree">{{.Degree}}</span> • <span class="edu-school">{{.Institution}}</span>
+          </div>
+          <div class="edu-date">{{.Dates}}</div>
+        </div>
+        {{if or .Location .Details}}
+        <div class="edu-meta" style="margin-top: 2px;">
+          {{if .Location}}{{.Location}}{{end}}{{if and .Location .Details}} • {{end}}{{if .Details}}{{.DetailsHTML}}{{end}}
+        </div>
+        {{end}}
+      </div>
+      {{end}}
+    </section>
+    {{end}}
+
+    <!-- 7. CERTIFICATIONS & ACHIEVEMENTS -->
+    {{if .Certifications}}
+    <section class="section">
+      <div class="section-heading">
+        <span class="section-heading-bar"></span>
+        <span>Certifications &amp; Achievements</span>
+      </div>
+      <ul class="bullet-list">
+        {{range .Certifications}}
+        <li><strong>{{.Title}}</strong>{{if .Issuer}} — {{.Issuer}}{{end}}</li>
+        {{end}}
+      </ul>
+    </section>
+    {{end}}
+  </body>
+</html>

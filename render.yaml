@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: take-interview-api
+    runtime: go
+    rootDir: backend-go
+    buildCommand: go build -o server .
+    startCommand: ./server
+    envVars:
+      - key: APP_MODE
+        value: prod
+      - key: IS_LINUX
+        value: "true"
+
+  - type: web
+    name: take-interview
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

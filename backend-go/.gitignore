@@ -1,0 +1,19 @@
+# Binaries for programs and plugins
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+/server
+/interviewer
+/interviewer.exe
+
+
+# Test and coverage artifacts
+*.out
+*.test
+
+# OS / Editor files
+.DS_Store
+.vscode/
+.idea/

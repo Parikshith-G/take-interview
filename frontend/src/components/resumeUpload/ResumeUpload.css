@@ -1,0 +1,137 @@
+/* Upload.css */
+
+/* 1. Container - Forces the component to fill the parent panel */
+.upload-wrapper-full {
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 2. The Interactive Drop Zone (Label) */
+.upload-box {
+  flex: 1; /* Grow to fill available space */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+
+  /* Dashed Border Look */
+  border: 2px dashed var(--glass-border); /* Uses variable from App.css */
+  background: var(--bg-subtle);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+/* 3. Hover & Drag States */
+.upload-box:hover:not(.disabled),
+.upload-box.dragging:not(.disabled) {
+  border-color: var(--primary);
+  background: var(--primary-soft); /* Slight purple tint */
+  transform: scale(0.995); /* Subtle press effect */
+  box-shadow: 0 0 15px rgba(99, 102, 241, 0.1);
+}
+
+.upload-box.disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+  filter: grayscale(0.8);
+}
+
+
+/* 4. Content Wrapper (Icons & Text) */
+.upload-content {
+  pointer-events: none; /* Clicks pass through to the label */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+}
+
+/* 5. Icons */
+.upload-icon {
+  width: 48px;
+  height: 48px;
+  color: var(--text-muted);
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease;
+  margin-bottom: 5px;
+}
+
+.upload-box:hover .upload-icon,
+.upload-box.dragging .upload-icon {
+  color: var(--primary);
+  transform: translateY(-5px) scale(1.1);
+}
+
+/* 6. Text Styling */
+.upload-text {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.upload-hint {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  opacity: 0.8;
+}
+
+/* 7. Success State (Optional: if file is loaded) */
+.upload-box.has-file {
+  border-style: solid;
+  border-color: var(--accent);
+  background: rgba(139, 92, 246, 0.1);
+}
+/* Upload Mobile Refinements */
+@media (max-width: 500px) {
+  .upload-wrapper-full {
+    min-height: 160px; /* slightly shorter for mobile layouts */
+  }
+
+  .upload-box {
+    border-width: 1.5px; /* thinner dash looks cleaner on small screens */
+    padding: 15px;
+  }
+
+  /* Make it feel more like a button since they can't "drag" files */
+  .upload-box:active {
+    background: var(--primary-soft);
+    transform: scale(0.98);
+  }
+
+  .upload-content {
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .upload-icon {
+    width: 36px; /* smaller icon */
+    height: 36px;
+    margin-bottom: 0;
+  }
+
+  .upload-text {
+    font-size: 1rem;
+  }
+
+  .upload-hint {
+    font-size: 0.75rem;
+    line-height: 1.4;
+    max-width: 200px; /* prevents text from stretching too wide */
+  }
+
+  /* Success state on mobile */
+  .upload-box.has-file {
+    background: rgba(16, 185, 129, 0.1); /* Greenish tint for mobile success */
+    border-color: var(--status-ok);
+  }
+}

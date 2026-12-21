@@ -1,0 +1,364 @@
+/* MatchResult.css - Complete File */
+
+/* 1. Main Card Container */
+.result-card {
+  background: var(--bg-card);
+border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 30px;
+  margin-top: 20px;
+  color: var(--text-main);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  animation: slideUp 0.6s ease-out;
+}
+
+/* 2. Score Section (The Circle) */
+.score-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.score-ring {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 8px solid rgba(255, 255, 255, 0.05);
+  position: relative;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+.score-number {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.score-label {
+  margin-top: 15px;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* Dynamic Score Colors */
+.score-ring.high {
+  border-color: var(--status-ok);
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+}
+.score-ring.mid {
+  border-color: var(--status-warn);
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.4);
+}
+.score-ring.low {
+  border-color: var(--status-danger);
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
+}
+
+/* 3. Skills Grid Layout */
+.skills-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-bottom: 20px;
+}
+
+.skill-column h3 {
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-main);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 10px;
+}
+
+.icon-check {
+  color: var(--status-ok);
+}
+.icon-alert {
+  color: var(--status-danger);
+}
+
+/* Skill Tags (Pills) */
+.tags-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skill-tag {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: transform 0.2s;
+}
+
+.skill-tag:hover {
+  transform: translateY(-2px);
+}
+
+/* Tag Colors */
+.skill-tag.match {
+  background: rgba(16, 185, 129, 0.2);
+  color: var(--status-ok);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.skill-tag.missing {
+  background: rgba(239, 68, 68, 0.2);
+  color: var(--status-danger);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.text-muted {
+  color: var(--text-muted);
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+/* ------------------------------------------------ */
+/* --- NEW SECTIONS (Analysis & Verdict) --- */
+/* ------------------------------------------------ */
+
+/* Separator Line */
+.divider-line {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  margin: 30px 0;
+  width: 100%;
+}
+
+/* Analysis Grid (Side by Side) */
+.analysis-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+/* Base Analysis Box */
+.analysis-box {
+  background: var(--bg-subtle);
+  border-radius: 16px;
+  padding: 24px;
+  border: 1px solid transparent;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.2);
+}
+
+.analysis-box h4 {
+  font-size: 1.1rem;
+  margin-bottom: 16px;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.analysis-box ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.analysis-box li {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+  position: relative;
+  padding-left: 20px;
+  line-height: 1.6;
+}
+
+.analysis-box li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  font-size: 1.2rem;
+  line-height: 1.2rem;
+}
+
+/* Strength Specifics (Green Theme) */
+.strength-box {
+  border-color: rgba(16, 185, 129, 0.2);
+  background: linear-gradient(
+    180deg,
+    var(--status-ok-bg) 0%,
+    var(--bg-card) 100%
+  );
+}
+.strength-box h4 {
+  color: var(--status-ok);
+}
+.strength-box li::before {
+  color: var(--status-ok);
+}
+
+/* Improvement Specifics (Orange Theme) */
+.improvement-box {
+  border-color: rgba(245, 158, 11, 0.2);
+  background: linear-gradient(
+    180deg,
+    var(--status-warn-bg) 0%,
+    var(--bg-card) 100%
+  );
+}
+.improvement-box h4 {
+  color: var(--status-warn);
+}
+.improvement-box li::before {
+  color: var(--status-warn);
+}
+
+/* Verdict Box (Purple Theme) */
+.verdict-box {
+  background: linear-gradient(
+    135deg,
+    var(--primary-soft),
+    rgba(139, 92, 246, 0.15)
+  );
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.verdict-box h4 {
+  color: var(--primary);
+  margin-bottom: 12px;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.verdict-box p {
+  color: var(--text-main);
+  font-style: italic;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+/* Animations */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .skills-container,
+  .analysis-grid {
+    grid-template-columns: 1fr; /* Stack vertically on mobile */
+  }
+}
+/* Mobile Optimization - Enhanced for Small Screens */
+@media (max-width: 600px) {
+  .result-card {
+    padding: 20px 15px; /* Tighter padding on the main card */
+    margin-top: 15px;
+    border-radius: 16px;
+  }
+
+  /* 1. Scale down the Score Ring */
+  .score-ring {
+    width: 100px;
+    height: 100px;
+    border-width: 6px;
+  }
+
+  .score-number {
+    font-size: 2rem;
+  }
+
+  .score-label {
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    margin-top: 10px;
+  }
+
+  /* 2. Skills & Tags Adjustment */
+  .skills-container {
+    gap: 20px; /* Reduce gap between stacked sections */
+  }
+
+  .skill-column h3 {
+    font-size: 1rem;
+    padding-bottom: 8px;
+  }
+
+  .skill-tag {
+    padding: 5px 10px;
+    font-size: 0.75rem; /* Smaller tags for smaller screens */
+  }
+
+  /* 3. Analysis & Verdict */
+  .divider-line {
+    margin: 20px 0;
+  }
+
+  .analysis-box {
+    padding: 18px;
+    border-radius: 12px;
+  }
+
+  .analysis-box h4 {
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+  }
+
+  .analysis-box li {
+    font-size: 0.85rem; /* Smaller body text for readability */
+    margin-bottom: 8px;
+    line-height: 1.5;
+  }
+
+  .verdict-box {
+    padding: 20px 15px;
+    margin-top: 15px;
+  }
+
+  .verdict-box h4 {
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+  }
+
+  .verdict-box p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+}
+
+/* Extra Small Devices (iPhone SE / older phones) */
+@media (max-width: 380px) {
+  .score-header {
+    margin-bottom: 20px;
+  }
+
+  .tags-wrapper {
+    gap: 6px; /* Even tighter tags */
+  }
+}

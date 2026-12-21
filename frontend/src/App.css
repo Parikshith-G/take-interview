@@ -1,0 +1,223 @@
+/* Warm Editorial Design System — InterviewPal */
+:root {
+  /* Fonts */
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Default: Matte Warm Charcoal (Dark) — overridden when data-theme="light" */
+  --bg-dark: #191917;
+  --bg-darker: #141412;
+  --bg-card: #22211e;
+  --bg-subtle: #2a2824;
+  --bg-hover: #33302b;
+  --bg-nav: rgba(25, 25, 23, 0.94);
+
+  --primary: #d97757;
+  --primary-hover: #e58869;
+  --primary-soft: rgba(217, 119, 87, 0.14);
+  --primary-border: rgba(217, 119, 87, 0.32);
+  --accent: #6ab08e;
+  --accent-soft: rgba(106, 176, 142, 0.14);
+
+  --status-ok: #6ab08e;
+  --status-ok-bg: rgba(106, 176, 142, 0.14);
+  --status-ok-border: rgba(106, 176, 142, 0.3);
+  --status-warn: #d9a452;
+  --status-warn-bg: rgba(217, 164, 82, 0.14);
+  --status-warn-border: rgba(217, 164, 82, 0.32);
+  --status-danger: #dc7269;
+  --status-danger-bg: rgba(220, 114, 105, 0.14);
+  --status-danger-border: rgba(220, 114, 105, 0.32);
+  --status-info: #7ea6cc;
+  --status-info-bg: rgba(126, 166, 204, 0.14);
+  --status-info-border: rgba(126, 166, 204, 0.32);
+
+  --text-main: #f2efe9;
+  --text-secondary: #c9c3b8;
+  --text-muted: #9a9488;
+  --border-subtle: rgba(242, 239, 233, 0.09);
+  --border-strong: rgba(242, 239, 233, 0.16);
+
+  /* Calm tactile surfaces */
+  --glass-bg: #22211e;
+  --glass-border: rgba(242, 239, 233, 0.09);
+  --glass-shadow: 0 2px 10px rgba(0, 0, 0, 0.24);
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.22);
+  --shadow-pop: 0 16px 40px rgba(0, 0, 0, 0.42);
+
+  --radius: 14px;
+  --radius-sm: 10px;
+}
+
+[data-theme="light"] {
+  /* Warm Paper Light Mode */
+  --bg-dark: #faf9f5;
+  --bg-darker: #f3f1ea;
+  --bg-card: #ffffff;
+  --bg-subtle: #f3f1ea;
+  --bg-hover: #ebe8df;
+  --bg-nav: rgba(250, 249, 245, 0.94);
+
+  --primary: #c25a3a;
+  --primary-hover: #a8492d;
+  --primary-soft: rgba(194, 90, 58, 0.09);
+  --primary-border: rgba(194, 90, 58, 0.25);
+  --accent: #2f6f52;
+  --accent-soft: rgba(47, 111, 82, 0.1);
+
+  --status-ok: #2f6f52;
+  --status-ok-bg: rgba(47, 111, 82, 0.1);
+  --status-ok-border: rgba(47, 111, 82, 0.25);
+  --status-warn: #9a600a;
+  --status-warn-bg: rgba(154, 96, 10, 0.09);
+  --status-warn-border: rgba(154, 96, 10, 0.25);
+  --status-danger: #ad3a32;
+  --status-danger-bg: rgba(173, 58, 50, 0.09);
+  --status-danger-border: rgba(173, 58, 50, 0.25);
+  --status-info: #355d87;
+  --status-info-bg: rgba(53, 93, 135, 0.09);
+  --status-info-border: rgba(53, 93, 135, 0.24);
+
+  --text-main: #1c1b18;
+  --text-secondary: #4c4841;
+  --text-muted: #767066;
+  --border-subtle: rgba(28, 27, 24, 0.09);
+  --border-strong: rgba(28, 27, 24, 0.16);
+
+  --glass-bg: #ffffff;
+  --glass-border: rgba(28, 27, 24, 0.09);
+  --glass-shadow: 0 2px 10px rgba(28, 27, 24, 0.05);
+  --shadow-card: 0 1px 2px rgba(28, 27, 24, 0.04), 0 4px 16px rgba(28, 27, 24, 0.03);
+  --shadow-pop: 0 14px 36px rgba(28, 27, 24, 0.12);
+}
+
+/* Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  width: 100%;
+  overflow-x: clip;
+  background-color: var(--bg-dark);
+}
+
+body {
+  min-height: 100%;
+  width: 100%;
+  overflow: visible;
+  overflow-x: clip;
+  font-family: var(--font-sans);
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+h1, h2 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+/* Subtle Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-darker);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+button {
+  font-family: inherit;
+}
+
+/* Footer */
+.app-footer {
+  flex-shrink: 0;
+  width: 100%;
+  padding: 22px 24px;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  text-align: center;
+  background: var(--bg-darker);
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  position: relative;
+  z-index: 10;
+}
+
+.app-footer a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.app-footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+  overflow: visible;
+}
+
+.app-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+  overflow: visible;
+  background-color: var(--bg-dark);
+}
+
+.app-content {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  overflow: visible;
+}
+
+@media (max-width: 500px) {
+  html,
+  body {
+    overflow-x: clip;
+    position: relative;
+    text-rendering: optimizeLegibility;
+  }
+
+  .app-footer {
+    width: 100%;
+    padding: 16px;
+    font-size: 0.82rem;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  :root {
+    --radius: 12px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+}

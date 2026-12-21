@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Resume Template 4 - Software Architect</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 10mm 12mm;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size: 10.75px;
+        line-height: 1.35;
+        color: #24292f;
+        background: #ffffff;
+        padding: 0;
+      }
+
+      /* HEADER */
+      .header-wrap {
+        display: table;
+        width: 100%;
+        border-bottom: 2px solid #0969da;
+        padding-bottom: 6px;
+        margin-bottom: 9px;
+      }
+      .header-left {
+        display: table-cell;
+        vertical-align: bottom;
+        width: 58%;
+      }
+      .candidate-name {
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+        color: #0969da;
+        text-transform: uppercase;
+        line-height: 1.1;
+      }
+      .job-title-headline {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.6px;
+        color: #1f2937;
+        margin-top: 2px;
+        text-transform: uppercase;
+      }
+      .contact-block {
+        display: table-cell;
+        vertical-align: bottom;
+        text-align: right;
+        font-size: 10.5px;
+        color: #57606a;
+        width: 42%;
+      }
+      .contact-block span {
+        margin-left: 4px;
+      }
+
+      /* Candidate Profile Links ONLY (No projects) */
+      .profile-links-row {
+        margin-top: 3px;
+        text-align: right;
+      }
+      .profile-links-row a,
+      a.resume-link {
+        color: #0969da !important;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .profile-links-row a:hover,
+      a.resume-link:hover {
+        text-decoration: underline;
+      }
+
+      /* SECTIONS */
+      .section {
+        margin-bottom: 8.5px;
+      }
+      .section-heading {
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        color: #24292f;
+        background: #f6f8fa;
+        padding: 2px 6px;
+        border-left: 3px solid #0969da;
+        margin-bottom: 5px;
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      .summary-text {
+        color: #24292f;
+        text-align: left;
+      }
+
+      /* Skills */
+      .skills-container {
+        display: flex;
+        flex-direction: column;
+        gap: 2.5px;
+      }
+      .skills-row {
+        display: flex;
+        align-items: baseline;
+      }
+      .skills-title {
+        font-weight: 700;
+        color: #24292f;
+        min-width: 194px;
+        max-width: 194px;
+        flex-shrink: 0;
+      }
+      .skills-content {
+        color: #57606a;
+        flex: 1;
+      }
+
+      /* Entries */
+      .entry {
+        margin-bottom: 6px;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .entry-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+      }
+      .entry-role {
+        font-weight: 700;
+        font-size: 11.5px;
+        color: #24292f;
+      }
+      .entry-company {
+        color: #0969da;
+        font-weight: 600;
+      }
+      .entry-date {
+        font-size: 10px;
+        font-weight: 700;
+        color: #57606a;
+        white-space: nowrap;
+      }
+      .entry-loc {
+        font-size: 10px;
+        color: #8c959f;
+      }
+
+      ul.bullet-list {
+        padding-left: 14px;
+        margin-top: 2px;
+      }
+      ul.bullet-list li {
+        margin-bottom: 1.5px;
+        color: #24292f;
+        text-align: left;
+      }
+
+      /* PROJECTS (table layout preserves WeasyPrint clickable PDF links) */
+      .project-head {
+        display: table;
+        width: 100%;
+      }
+      .project-left {
+        display: table-cell;
+        vertical-align: baseline;
+        text-align: left;
+      }
+      .project-name {
+        font-weight: 700;
+        font-size: 11px;
+        color: #24292f;
+      }
+      .project-tech-line {
+        margin-top: 1.5px;
+        margin-bottom: 1px;
+      }
+      .project-stack {
+        display: inline-block;
+        font-size: 9px;
+        padding: 1px 5px;
+        border-radius: 3px;
+        background: #f6f8fa;
+        border: 1px solid #d0d7de;
+        color: #57606a;
+        font-weight: 600;
+      }
+      .project-actions {
+        display: table-cell;
+        vertical-align: baseline;
+        text-align: right;
+        font-size: 10px;
+        white-space: nowrap;
+        padding-left: 10px;
+      }
+      .project-actions a {
+        color: #0969da !important;
+        text-decoration: none;
+        font-weight: 600;
+        white-space: nowrap;
+        margin-left: 8px;
+      }
+      .project-actions a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 1. HEADER -->
+    <header class="header-wrap">
+      <div class="header-left">
+        {{if .FullName}}<h1 class="candidate-name">{{.FullName}}</h1>{{end}}
+        {{if .JobTitle}}<div class="job-title-headline">{{.JobTitle}}</div>{{end}}
+      </div>
+      <div class="contact-block">
+        <div>
+          {{if .Location}}<span>{{.Location}}</span>{{end}}
+          {{if .Phone}}<span>•</span><span>{{.Phone}}</span>{{end}}
+          {{if .Email}}<span>•</span><span><a class="resume-link" href="mailto:{{.Email}}">{{.Email}}</a></span>{{end}}
+        </div>
+        <!-- Candidate Profile Links ONLY -->
+        <div class="profile-links-row">
+          {{if .LinkedIn}}<a href="{{.LinkedIn}}" target="_blank">LinkedIn</a>{{end}}
+          {{if .GitHub}}<span>•</span><a href="{{.GitHub}}" target="_blank">GitHub</a>{{end}}
+          {{if .Portfolio}}<span>•</span><a href="{{.Portfolio}}" target="_blank">Portfolio</a>{{end}}
+          {{range .CustomLinks}}
+            <span>•</span>
+            <a href="{{.URL}}" target="_blank">{{.Title}}</a>
+          {{end}}
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. SUMMARY -->
+    {{if .Summary}}
+    <section class="section">
+      <div class="section-heading">Architectural &amp; Professional Summary</div>
+      <p class="summary-text">{{.SummaryHTML}}</p>
+    </section>
+    {{end}}
+
+    <!-- 3. TECHNICAL EXPERTISE -->
+    {{if .Skills}}
+    <section class="section">
+      <div class="section-heading">Systems &amp; Technical Capabilities</div>
+      <div class="skills-container">
+        {{range .Skills}}
+        <div class="skills-row">
+          <div class="skills-title">{{.Category}}:</div>
+          <div class="skills-content">{{.ItemsHTML}}</div>
+        </div>
+        {{end}}
+      </div>
+    </section>
+    {{end}}
+
+    <!-- 4. EXPERIENCE -->
+    {{if .Experience}}
+    <section class="section">
+      <div class="section-heading">Professional Experience</div>
+      {{range .Experience}}
+      <div class="entry">
+        <div class="entry-head">
+          <div><span class="entry-role">{{.Role}}</span> — <span class="entry-company">{{.Company}}</span></div>
+          <div class="entry-date">{{.Dates}}</div>
+        </div>
+        {{if .Location}}<div class="entry-loc">{{.Location}}</div>{{end}}
+        {{if .Bullets}}
+        <ul class="bullet-list">
+          {{range .Bullets}}
+          <li>{{.}}</li>
+          {{end}}
+        </ul>
+        {{end}}
+      </div>
+      {{end}}
+    </section>
+    {{end}}
+
+    <!-- 5. PROJECTS (GitHub & Live Demo paired directly per project) -->
+    {{if .Projects}}
+    <section class="section">
+      <div class="section-heading">Technical Projects</div>
+      {{range .Projects}}
+      <div class="entry">
+        <div class="project-head">
+          <div class="project-left">
+            <span class="project-name">{{.Title}}</span>
+          </div>
+          <div class="project-actions">
+            {{if .GithubURL}}<a href="{{.GithubURL}}" target="_blank">GitHub ↗</a>{{end}}
+            {{if .LiveURL}}<a href="{{.LiveURL}}" target="_blank">Live Demo ↗</a>{{end}}
+          </div>
+        </div>
+        {{if .TechStack}}<div class="project-tech-line"><span class="project-stack">{{.TechStackHTML}}</span></div>{{end}}
+        {{if .Bullets}}
+        <ul class="bullet-list">
+          {{range .Bullets}}
+          <li>{{.}}</li>
+          {{end}}
+        </ul>
+        {{end}}
+      </div>
+      {{end}}
+    </section>
+    {{end}}
+
+    <!-- 6. EDUCATION -->
+    {{if .Education}}
+    <section class="section">
+      <div class="section-heading">Education &amp; Academic Background</div>
+      {{range .Education}}
+      <div class="entry">
+        <div class="entry-head">
+          <div><span class="entry-role">{{.Degree}}</span> — <span class="entry-company">{{.Institution}}</span></div>
+          <div class="entry-date">{{.Dates}}</div>
+        </div>
+        {{if or .Location .Details}}
+        <div class="entry-loc">
+          {{if .Location}}{{.Location}}{{end}}{{if and .Location .Details}} • {{end}}{{if .Details}}{{.DetailsHTML}}{{end}}
+        </div>
+        {{end}}
+      </div>
+      {{end}}
+    </section>
+    {{end}}
+
+    <!-- 7. CERTIFICATIONS & ACHIEVEMENTS -->
+    {{if .Certifications}}
+    <section class="section">
+      <div class="section-heading">Certifications &amp; Achievements</div>
+      <ul class="bullet-list">
+        {{range .Certifications}}
+        <li><strong>{{.Title}}</strong>{{if .Issuer}} — {{.Issuer}}{{end}}</li>
+        {{end}}
+      </ul>
+    </section>
+    {{end}}
+  </body>
+</html>
