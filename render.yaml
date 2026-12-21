@@ -1,6 +1,7 @@
 services:
   - type: web
     name: firstround-hq-api
+    plan: free
     runtime: go
     rootDir: backend-go
     buildCommand: go build -o server .
