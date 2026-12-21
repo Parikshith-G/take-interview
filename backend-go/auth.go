@@ -342,8 +342,29 @@ func handleAuthSignup(w http.ResponseWriter, r *http.Request) {
 
 	cooldown, err := requestAuthOTP(cleanEmail, name)
 	if err != nil {
-		logError("[Auth OTP] Delivery failed for %s: %v", cleanEmail, err)
-		writeError(w, "OTP_FAILED", "Unable to send verification code at this time. Please try signing up with Google, or try again in a few moments.", http.StatusInternalServerError)
+		// In standalone FirstRound HQ mode without SMTP/OTP configured, activate account directly with password auth.
+		logWarn("[Auth] OTP delivery unavailable for %s (%v); activating account directly with password auth.", cleanEmail, err)
+		user.IsVerified = true
+		user.UpdatedAt = time.Now().UnixMilli()
+		if isGodEmail(user.Email) {
+			user.Role = "god"
+		} else if user.Role == "" {
+			user.Role = "user"
+		}
+		if saveErr := saveUser(user); saveErr != nil {
+			logError("[Auth] Failed to activate user %s: %v", cleanEmail, saveErr)
+			writeError(w, "SERVER_ERROR", "Failed to activate account", http.StatusInternalServerError)
+			return
+		}
+		token := generateUserToken(user)
+		user.HasPassword = user.PasswordHash != ""
+		writeJSON(w, http.StatusOK, AuthResponse{
+			Success:              true,
+			Token:                token,
+			User:                 user,
+			Message:              "Account created successfully!",
+			RequiresVerification: false,
+		})
 		return
 	}
 

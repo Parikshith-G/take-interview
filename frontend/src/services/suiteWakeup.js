@@ -8,28 +8,10 @@
 
 export const SUITE_BACKEND_TARGETS = [
   {
-    id: "system-design",
-    name: "System Design Studio",
-    duckdnsUrl: "https://systemsdesign-backend.duckdns.org/api/health",
-    renderUrl: "https://system-design-backend.onrender.com/api/health",
-  },
-  {
-    id: "api-design",
-    name: "API Design Studio",
-    duckdnsUrl: "https://api-design-studio-backend.duckdns.org/api/health",
-    renderUrl: "https://api-design-api.onrender.com/api/health",
-  },
-  {
-    id: "rca-simulator",
-    name: "RCA Incident Studio",
-    duckdnsUrl: "https://rca-analysis-studio-backend.duckdns.org/api/health",
-    renderUrl: "https://rca-analysis-api.onrender.com/api/health",
-  },
-  {
-    id: "interview-pal",
-    name: "InterviewPal",
-    duckdnsUrl: "https://interview-pal-backend.duckdns.org/api/health",
-    renderUrl: "https://interview-pal-api.onrender.com/api/health",
+    id: "firstround-hq",
+    name: "FirstRound HQ",
+    duckdnsUrl: "https://firstround-hq-api.onrender.com/api/health",
+    renderUrl: "https://firstround-hq-api.onrender.com/api/health",
   },
 ];
 
