@@ -2309,7 +2309,7 @@ const Home = () => {
       <DSAWorkspaceModal
         isOpen={showHomeDSA}
         onClose={() => setShowHomeDSA(false)}
-        initialTopics={topicInput || ""}
+        initialTopics={topics || ""}
       />
     </div>
   );
