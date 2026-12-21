@@ -1,18 +1,21 @@
 import axios from "axios";
 import { getOrCreateClientId } from "../utils/questionMemory";
 export const getDynamicApiBase = () => {
+  const raw = (import.meta.env.VITE_API_BACKEND_URL || "").replace(/\/$/, "");
   if (typeof window !== "undefined") {
     if (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") {
       return "http://localhost:8080";
     }
+    if (window.location.hostname.includes("firstround-hq.onrender.com")) {
+      return raw || "https://firstround-hq-api.onrender.com";
+    }
     if (window.location.hostname.includes("onrender.com")) {
-      return "https://interview-pal-api.onrender.com";
+      return raw || "https://firstround-hq-api.onrender.com";
     }
     if (window.location.hostname.includes("duckdns.org")) {
       return "https://interview-pal-backend.duckdns.org";
     }
   }
-  const raw = (import.meta.env.VITE_API_BACKEND_URL || "").replace(/\/$/, "");
   return raw || "http://localhost:8080";
 };
 

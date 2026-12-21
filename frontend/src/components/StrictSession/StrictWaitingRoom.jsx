@@ -386,6 +386,10 @@ const StrictWaitingRoom = () => {
         result: {
           possibleQuestions: session.questions,
           questionDifficulties: session.questionDifficulties || [],
+          dsaProblems: session.dsaProblems || [],
+          dsaConfig: session.dsaProblems?.length
+            ? { enabled: false, count: session.dsaProblems.length, difficulty: "Medium" }
+            : undefined,
           questionTimers: session.questionTimers || {
             easy: 60,
             medium: 90,

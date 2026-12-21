@@ -2102,6 +2102,7 @@ const Interviewer = () => {
         onClose={() => setShowDSAModal(false)}
         initialTopics={result?.topics || ""}
         initialDifficulty={result?.difficulty || "Medium"}
+        customProblems={result?.dsaProblems || []}
       />
     </Box>
   );

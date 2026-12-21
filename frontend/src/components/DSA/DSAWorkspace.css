@@ -373,6 +373,14 @@
   background: var(--bg-hover);
 }
 
+.dsa-monaco-wrap {
+  flex: 1;
+  min-height: 240px;
+  width: 100%;
+  overflow: hidden;
+  background: var(--bg-darker);
+}
+
 .dsa-code-textarea {
   flex: 1;
   min-height: 220px;
@@ -513,7 +521,7 @@
 
 .dsa-case-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
 }
 

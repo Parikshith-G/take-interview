@@ -1352,6 +1352,10 @@ func handleCreateStrictSession(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
+	if len(req.DSAProblems) > 0 {
+		normalizeGeneratedDSAProblems(req.DSAProblems)
+	}
+
 	if err := saveStrictSession(req); err != nil {
 		logWarn("Failed to save strict session to DB: %v", err)
 	}

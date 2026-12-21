@@ -20,6 +20,7 @@ const DSAWorkspaceModal = ({
   onClose,
   initialTopics = "",
   initialDifficulty = "Medium",
+  customProblems = [],
 }) => {
   const { isAuthenticated } = useAuth();
   const [activeTab, setActiveTab] = useState("dsa"); // "dsa" | "mcq"
@@ -109,7 +110,12 @@ const DSAWorkspaceModal = ({
   useEffect(() => {
     if (!isOpen) return;
     loadQuota();
-    if (problems.length === 0) {
+    if (customProblems && customProblems.length > 0 && problems.length === 0) {
+      setProblems(customProblems);
+      setSelectedProblemIdx(0);
+      setCustomInput(customProblems[0]?.examples?.[0]?.input || customProblems[0]?.testCases?.[0]?.input || "");
+      setSetSource("admin");
+    } else if (problems.length === 0) {
       loadProblemSet();
     }
   }, [isOpen, isAuthenticated]);

@@ -117,6 +117,7 @@ const InterviewerAdminModal = ({ isOpen, onClose, defaultTopics = "", questionCo
 
   // Questions Manager State (Custom + AI questions)
   const [questionsList, setQuestionsList] = useState([]); // [{ id, text, difficulty }]
+  const [dsaProblemsList, setDsaProblemsList] = useState([]); // [{ id, title, difficulty, topic, description, testCases: [{ input, expectedOutput }] }]
   const [isAiGenerating, setIsAiGenerating] = useState(false);
   const [showAddSingle, setShowAddSingle] = useState(false);
   const [singleText, setSingleText] = useState("");
@@ -313,6 +314,7 @@ const InterviewerAdminModal = ({ isOpen, onClose, defaultTopics = "", questionCo
     setPassword("");
     setGeneratedSession(null);
     setQuestionsList([]);
+    setDsaProblemsList([]);
   };
 
   // God Mode: Administrator Management Handlers
@@ -573,6 +575,7 @@ const InterviewerAdminModal = ({ isOpen, onClose, defaultTopics = "", questionCo
 
   const handleClearAllQuestions = () => {
     setQuestionsList([]);
+    setDsaProblemsList([]);
     showAdminToast("️ All configured questions cleared.");
   };
 
@@ -625,6 +628,23 @@ const InterviewerAdminModal = ({ isOpen, onClose, defaultTopics = "", questionCo
         topics: topics.trim() || "Custom Assessment Questions",
         questions: finalQuestions,
         questionDifficulties: finalDifficulties,
+        dsaProblems: dsaProblemsList
+          .filter((p) => (p.title || "").trim() && (p.description || "").trim())
+          .map((p, i) => ({
+            id: p.id || `admin-dsa-${i + 1}`,
+            title: p.title.trim(),
+            difficulty: p.difficulty || "Medium",
+            topic: (p.topic || "DSA").trim(),
+            description: p.description.trim(),
+            constraints: [],
+            examples: (p.testCases || [])
+              .filter((tc) => tc.input !== "" || tc.expectedOutput !== "")
+              .slice(0, 2)
+              .map((tc) => ({ input: tc.input, expectedOutput: tc.expectedOutput })),
+            testCases: (p.testCases || [])
+              .filter((tc) => tc.input !== "" || tc.expectedOutput !== "")
+              .map((tc) => ({ input: tc.input, expectedOutput: tc.expectedOutput })),
+          })),
         questionTimers: timers,
         strictMode: true,
         requireCamera: Boolean(requireCamera),
@@ -1589,6 +1609,201 @@ const InterviewerAdminModal = ({ isOpen, onClose, defaultTopics = "", questionCo
                       ))}
                     </div>
                   )}
+                </div>
+
+                {/* Custom Admin DSA Coding Problems (with Input & Expected Output Test Cases) */}
+                <div className="question-manager-section" style={{ marginTop: "16px" }}>
+                  <div className="qm-header-row" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "10px", flexWrap: "wrap", marginBottom: "10px" }}>
+                    <div>
+                      <label className="section-label" style={{ margin: 0 }}>
+                        Custom DSA Coding Problems ({dsaProblemsList.length})
+                      </label>
+                      <small style={{ display: "block", color: "var(--text-muted)", fontSize: "0.78rem" }}>
+                        Add coding problems with exact stdin inputs and expected outputs for candidates to run &amp; submit.
+                      </small>
+                    </div>
+                    <button
+                      type="button"
+                      className="btn-qm-add"
+                      onClick={() =>
+                        setDsaProblemsList((prev) => [
+                          ...prev,
+                          {
+                            id: `dsa-${Date.now()}`,
+                            title: "",
+                            difficulty: "Medium",
+                            topic: "Algorithms",
+                            description: "",
+                            testCases: [{ input: "", expectedOutput: "" }],
+                          },
+                        ])
+                      }
+                    >
+                      + Add DSA Problem
+                    </button>
+                  </div>
+
+                  {dsaProblemsList.map((prob, pIdx) => (
+                    <div
+                      key={prob.id || pIdx}
+                      style={{
+                        border: "1px solid var(--border-subtle)",
+                        borderRadius: "12px",
+                        padding: "14px",
+                        marginBottom: "12px",
+                        background: "var(--bg-dark)",
+                        display: "flex",
+                        flexDirection: "column",
+                        gap: "10px",
+                      }}
+                    >
+                      <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", alignItems: "center" }}>
+                        <input
+                          type="text"
+                          className="admin-input"
+                          style={{ flex: 2, minWidth: "180px" }}
+                          placeholder="Problem title (e.g., Sum of Two Numbers)"
+                          value={prob.title}
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            setDsaProblemsList((prev) =>
+                              prev.map((item, i) => (i === pIdx ? { ...item, title: val } : item))
+                            );
+                          }}
+                        />
+                        <select
+                          className="qm-q-diff-badge"
+                          value={prob.difficulty}
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            setDsaProblemsList((prev) =>
+                              prev.map((item, i) => (i === pIdx ? { ...item, difficulty: val } : item))
+                            );
+                          }}
+                        >
+                          <option value="Easy">Easy</option>
+                          <option value="Medium">Medium</option>
+                          <option value="Hard">Hard</option>
+                        </select>
+                        <button
+                          type="button"
+                          className="qm-q-del-btn"
+                          onClick={() => setDsaProblemsList((prev) => prev.filter((_, i) => i !== pIdx))}
+                          title="Remove DSA problem"
+                        >
+                          Remove
+                        </button>
+                      </div>
+
+                      <textarea
+                        className="qm-q-input"
+                        rows="3"
+                        placeholder="Describe the problem statement, exact stdin format, and stdout format..."
+                        value={prob.description}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setDsaProblemsList((prev) =>
+                            prev.map((item, i) => (i === pIdx ? { ...item, description: val } : item))
+                          );
+                        }}
+                      />
+
+                      <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                          <span style={{ fontSize: "0.78rem", fontWeight: 600, color: "var(--text-secondary)" }}>
+                            Test Cases ({prob.testCases.length})
+                          </span>
+                          <button
+                            type="button"
+                            className="btn-qm-cancel"
+                            style={{ padding: "4px 10px", fontSize: "0.75rem" }}
+                            onClick={() =>
+                              setDsaProblemsList((prev) =>
+                                prev.map((item, i) =>
+                                  i === pIdx
+                                    ? { ...item, testCases: [...item.testCases, { input: "", expectedOutput: "" }] }
+                                    : item
+                                )
+                              )
+                            }
+                          >
+                            + Add Test Case
+                          </button>
+                        </div>
+
+                        {prob.testCases.map((tc, tIdx) => (
+                          <div
+                            key={tIdx}
+                            style={{
+                              display: "grid",
+                              gridTemplateColumns: "1fr 1fr auto",
+                              gap: "8px",
+                              alignItems: "start",
+                            }}
+                          >
+                            <textarea
+                              className="qm-q-input"
+                              rows="2"
+                              placeholder={`Case ${tIdx + 1} Input (stdin)`}
+                              value={tc.input}
+                              onChange={(e) => {
+                                const val = e.target.value;
+                                setDsaProblemsList((prev) =>
+                                  prev.map((item, i) =>
+                                    i === pIdx
+                                      ? {
+                                          ...item,
+                                          testCases: item.testCases.map((c, j) =>
+                                            j === tIdx ? { ...c, input: val } : c
+                                          ),
+                                        }
+                                      : item
+                                  )
+                                );
+                              }}
+                            />
+                            <textarea
+                              className="qm-q-input"
+                              rows="2"
+                              placeholder={`Case ${tIdx + 1} Expected Output`}
+                              value={tc.expectedOutput}
+                              onChange={(e) => {
+                                const val = e.target.value;
+                                setDsaProblemsList((prev) =>
+                                  prev.map((item, i) =>
+                                    i === pIdx
+                                      ? {
+                                          ...item,
+                                          testCases: item.testCases.map((c, j) =>
+                                            j === tIdx ? { ...c, expectedOutput: val } : c
+                                          ),
+                                        }
+                                      : item
+                                  )
+                                );
+                              }}
+                            />
+                            <button
+                              type="button"
+                              className="qm-q-del-btn"
+                              disabled={prob.testCases.length <= 1}
+                              onClick={() =>
+                                setDsaProblemsList((prev) =>
+                                  prev.map((item, i) =>
+                                    i === pIdx
+                                      ? { ...item, testCases: item.testCases.filter((_, j) => j !== tIdx) }
+                                      : item
+                                  )
+                                )
+                              }
+                            >
+                              &times;
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
                 </div>
 
                 {/* Scheduled Activation */}

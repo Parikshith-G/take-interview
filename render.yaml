@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: take-interview-api
+    name: firstround-hq-api
     runtime: go
     rootDir: backend-go
     buildCommand: go build -o server .
@@ -12,11 +12,14 @@ services:
         value: "true"
 
   - type: web
-    name: take-interview
+    name: firstround-hq
     runtime: static
     rootDir: frontend
     buildCommand: npm install && npm run build
     staticPublishPath: dist
+    envVars:
+      - key: VITE_API_BACKEND_URL
+        value: https://firstround-hq-api.onrender.com
     routes:
       - type: rewrite
         source: /*

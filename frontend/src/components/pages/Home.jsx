@@ -1081,7 +1081,7 @@ const Home = () => {
       <header className="app-top-nav">
         <div className="nav-inner-container">
           <div className="nav-brand-group">
-            <span className="nav-brand-name">Take Interview</span>
+            <span className="nav-brand-name">FirstRound HQ</span>
           </div>
 
           <div className="nav-center-item">

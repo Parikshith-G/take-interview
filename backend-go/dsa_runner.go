@@ -81,10 +81,11 @@ type DSATestCaseResult struct {
 }
 
 type DSAGenerateRequest struct {
-	Topics     string `json:"topics"`
-	Difficulty string `json:"difficulty"`
-	DSACount   int    `json:"dsaCount"`
-	MCQCount   int    `json:"mcqCount"`
+	Topics       string   `json:"topics"`
+	Difficulty   string   `json:"difficulty"`
+	Difficulties []string `json:"difficulties,omitempty"`
+	DSACount     int      `json:"dsaCount"`
+	MCQCount     int      `json:"mcqCount"`
 }
 
 type onlineCompilerResponse struct {
@@ -512,6 +513,68 @@ func getBuiltinDSAMCQs() []DSAMCQ {
 	}
 }
 
+func normalizeEscapedNewlines(s string) string {
+	if !strings.Contains(s, `\n`) && !strings.Contains(s, `\t`) && !strings.Contains(s, `\r`) {
+		return s
+	}
+	var b strings.Builder
+	b.Grow(len(s))
+	for i := 0; i < len(s); i++ {
+		if s[i] == '\\' && i+1 < len(s) {
+			switch s[i+1] {
+			case 'r':
+				if i+3 < len(s) && s[i+2] == '\\' && s[i+3] == 'n' {
+					b.WriteByte('\n')
+					i += 3
+					continue
+				}
+				b.WriteByte('\n')
+				i++
+				continue
+			case 'n':
+				if i > 0 && s[i-1] == '\\' {
+					b.WriteByte(s[i])
+					continue
+				}
+				b.WriteByte('\n')
+				i++
+				continue
+			case 't':
+				b.WriteString("  ")
+				i++
+				continue
+			}
+		}
+		b.WriteByte(s[i])
+	}
+	return b.String()
+}
+
+func defaultStarterTemplates() map[string]string {
+	return map[string]string{
+		"python":     "import sys\n\ndef main():\n    data = sys.stdin.read().strip()\n    # Write your solution here\n\nif __name__ == \"__main__\":\n    main()\n",
+		"java":       "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your solution here\n    }\n}\n",
+		"cpp":        "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your solution here\n    return 0;\n}\n",
+		"javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your solution here\n",
+	}
+}
+
+func normalizeGeneratedDSAProblems(problems []DSAProblem) {
+	for i := range problems {
+		problems[i].Description = normalizeEscapedNewlines(problems[i].Description)
+		// Always provide clean runnable boilerplate only (never leak full solution code)
+		problems[i].StarterCode = defaultStarterTemplates()
+		for j := range problems[i].Examples {
+			problems[i].Examples[j].Input = normalizeEscapedNewlines(problems[i].Examples[j].Input)
+			problems[i].Examples[j].ExpectedOutput = normalizeEscapedNewlines(problems[i].Examples[j].ExpectedOutput)
+		}
+		for j := range problems[i].TestCases {
+			problems[i].TestCases[j].Input = normalizeEscapedNewlines(problems[i].TestCases[j].Input)
+			problems[i].TestCases[j].ExpectedOutput = normalizeEscapedNewlines(problems[i].TestCases[j].ExpectedOutput)
+		}
+	}
+}
+
 // handleDSAGenerate handles POST /api/dsa/generate (AI-generated DSA problems + MCQs with built-in fallback)
 func handleDSAGenerate(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
@@ -539,8 +602,24 @@ func handleDSAGenerate(w http.ResponseWriter, r *http.Request) {
 		mcqCount = 4
 	}
 
-	prompt := fmt.Sprintf(`Generate a JSON object with exactly %d stdin/stdout DSA coding problems and %d technical MCQs focused on topics: %s (difficulty: %s).
-Each coding problem must read from standard input (stdin) and write the exact expected answer to stdout, with starterCode templates for python, java (class Main), cpp, and javascript (node fs.readFileSync(0,'utf8')).
+	difficultySpec := fmt.Sprintf("difficulty: %s", difficulty)
+	if len(req.Difficulties) > 0 {
+		parts := make([]string, 0, dsaCount)
+		for i := 0; i < dsaCount; i++ {
+			d := difficulty
+			if i < len(req.Difficulties) && strings.TrimSpace(req.Difficulties[i]) != "" {
+				d = strings.TrimSpace(req.Difficulties[i])
+			}
+			parts = append(parts, fmt.Sprintf("Problem %d: %s", i+1, d))
+		}
+		difficultySpec = "per-problem difficulties: " + strings.Join(parts, ", ")
+	}
+
+	prompt := fmt.Sprintf(`Generate a JSON object with exactly %d stdin/stdout DSA coding problems and %d technical MCQs focused on topics: %s (%s).
+Each coding problem must read from standard input (stdin) and write the exact expected answer to stdout.
+IMPORTANT:
+- Carefully verify every single example and testCases expectedOutput by tracing your input step by step so all expected outputs are 100%% mathematically correct.
+- Do NOT put the solution in starterCode — leave starterCode empty or only basic main/stdin boilerplate.
 Return ONLY valid JSON matching this schema:
 {
   "problems": [
@@ -572,7 +651,7 @@ Return ONLY valid JSON matching this schema:
       "explanation": "Concise explanation."
     }
   ]
-}`, dsaCount, mcqCount, topics, difficulty)
+}`, dsaCount, mcqCount, topics, difficultySpec)
 
 	var aiRes struct {
 		Problems []DSAProblem `json:"problems"`
@@ -586,6 +665,8 @@ Return ONLY valid JSON matching this schema:
 		aiRes.Problems = getBuiltinDSAProblems()
 		aiRes.MCQs = getBuiltinDSAMCQs()
 	}
+
+	normalizeGeneratedDSAProblems(aiRes.Problems)
 
 	// Ensure built-ins are always well-formed
 	if len(aiRes.Problems) == 0 {

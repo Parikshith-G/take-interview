@@ -1062,6 +1062,7 @@ type StrictSession struct {
 	Topics               string         `json:"topics" bson:"topics"`
 	Questions            []string       `json:"questions" bson:"questions"`
 	QuestionDifficulties []string       `json:"questionDifficulties,omitempty" bson:"questionDifficulties,omitempty"`
+	DSAProblems          []DSAProblem   `json:"dsaProblems,omitempty" bson:"dsaProblems,omitempty"`
 	QuestionTimers       map[string]int `json:"questionTimers" bson:"questionTimers"`
 	StrictMode           bool           `json:"strictMode" bson:"strictMode"`
 	RequireCamera        bool           `json:"requireCamera" bson:"requireCamera"`
